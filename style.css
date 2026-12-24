@@ -82,7 +82,7 @@ section { padding: 80px 0; }
 }
 .hero-text { flex: 1; min-width: 280px; }
 .eyebrow {
-  color: var(--orange);
+  color: #86affc;
   font-weight: 700;
   letter-spacing: 1px;
   font-size: .85rem;
@@ -99,7 +99,7 @@ section { padding: 80px 0; }
 }
 .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 .btn-primary {
-  background: var(--orange);
+  background: #dd2813;
   color: #fff;
   border: none;
   padding: 14px 26px;
@@ -127,7 +127,7 @@ section { padding: 80px 0; }
   height: 280px;
   border-radius: 50%;
   flex-shrink: 0;
-  border: 6px solid var(--orange);
+  border: 6px solid #fff;
   background: linear-gradient(135deg, #2a4f72, #17334e);
   display: flex;
   align-items: center;
@@ -173,7 +173,14 @@ section { padding: 80px 0; }
 
 /* ---------- VIDEOS ---------- */
 #videos { background: var(--cream-alt); text-align: center; }
-#videos h2 { font-size: 2.2rem; color: var(--navy); margin: 0 0 8px; }
+#videos h2 {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 2.2rem;
+  line-height: 1.5;
+  letter-spacing: -.5px;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
 #videos .subtitle { color: var(--muted); margin-bottom: 40px; }
 .videos-grid {
   display: grid;
@@ -220,7 +227,7 @@ section { padding: 80px 0; }
   position: absolute;
   top: 8px;
   left: 8px;
-  background: var(--orange);
+  background: #84c04f;
   color: #fff;
   font-family: 'Inter', sans-serif;
   font-weight: 700;
@@ -233,7 +240,7 @@ section { padding: 80px 0; }
 .ver-todos {
   display: inline-block;
   margin-top: 30px;
-  color: var(--orange);
+  color: #f10000;
   font-weight: 700;
   text-decoration: none;
   border-bottom: 2px solid var(--orange);
@@ -242,7 +249,15 @@ section { padding: 80px 0; }
 
 /* ---------- RIFAS ---------- */
 #rifas { background: var(--cream); text-align: center; }
-#rifas h2 { font-size: 2.2rem; color: var(--navy); margin: 0 0 8px; }
+#rifas h2 {
+  font-family: 'Righteous', sans-serif;
+  font-weight: 900;
+  font-size: 2.2rem;
+  line-height: 1.35;
+  letter-spacing: 2.8px;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
 #rifas .subtitle { color: var(--muted); margin-bottom: 40px; }
 .rifas-grid {
   display: grid;
