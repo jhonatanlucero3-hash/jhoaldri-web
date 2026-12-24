@@ -191,6 +191,7 @@ section { padding: 80px 0; }
   display: block;
 }
 .video-thumb {
+  position: relative;
   height: 150px;
   background: linear-gradient(135deg, #223, #445);
   display: flex;
@@ -208,6 +209,26 @@ section { padding: 80px 0; }
   font-size: 1rem;
   margin: 0;
   color: var(--text-dark);
+}
+.ultimos-titulo {
+  margin: 50px 0 22px;
+  font-size: 1.3rem;
+  color: var(--navy);
+}
+.videos-cargando { color: var(--muted); grid-column: 1 / -1; }
+.badge-nuevo {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--orange);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: .68rem;
+  letter-spacing: .3px;
+  padding: 4px 9px;
+  border-radius: 20px;
+  z-index: 2;
 }
 .ver-todos {
   display: inline-block;
