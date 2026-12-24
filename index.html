@@ -18,6 +18,7 @@
       <li><a data-scroll="inicio" href="#inicio">Inicio</a></li>
       <li><a data-scroll="redes" href="#redes">Redes</a></li>
       <li><a data-scroll="videos" href="#videos">Videos</a></li>
+      <li><a data-scroll="rifas" href="#rifas">Rifas</a></li>
       <li><a data-scroll="contacto" href="#contacto">Contacto</a></li>
     </ul>
   </div>
@@ -98,6 +99,26 @@
   </div>
 </section>
 
+<!-- RIFAS -->
+<section id="rifas">
+  <div class="wrap">
+    <h2>Rifas y sorteos</h2>
+    <p class="subtitle">Participa por premios reales. Elige tu número, paga con Yape o Plin y listo.</p>
+    <div class="rifas-grid" id="rifas-lista">
+      <p class="rifas-aviso">Cargando rifas...</p>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL DE PARTICIPACIÓN EN RIFA -->
+<div class="rifa-modal" id="rifa-modal" hidden>
+  <div class="rifa-modal-bg" data-cerrar-modal></div>
+  <div class="rifa-modal-caja">
+    <button class="rifa-modal-cerrar" type="button" data-cerrar-modal aria-label="Cerrar">✕</button>
+    <div id="rifa-modal-contenido"></div>
+  </div>
+</div>
+
 <!-- CONTACTO -->
 <section id="contacto">
   <div class="wrap">
@@ -110,5 +131,6 @@
 <footer>© 2026 Jhoaldri. Hecho con ❤️ en Perú</footer>
 
 <script src="main.js"></script>
+<script src="rifas.js"></script>
 </body>
 </html>
