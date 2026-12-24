@@ -10,16 +10,28 @@ document.querySelectorAll('.nav-links a[data-scroll]').forEach(function (link) {
   });
 });
 
-// ---------- Últimos videos de YouTube (automático) ----------
+// ---------- Últimos videos de YouTube (automático, solo videos largos) ----------
 // Clave de API restringida al dominio de esta web (no sirve en ningún otro sitio).
 var YT_API_KEY = 'AIzaSyBHWJcq_0pgEpDk0gcL4xJrL4zuVbf21s4';
 var YT_HANDLE = '@JHOALDRI';
 var CANTIDAD_ULTIMOS = 3;
+var DURACION_MINIMA_SEGUNDOS = 180; // menos de esto se considera Short y se descarta
+var REVISAR_HASTA = 15; // cuántos videos recientes revisamos buscando los largos
 
 function escaparHTML(texto) {
   var div = document.createElement('div');
   div.textContent = texto;
   return div.innerHTML;
+}
+
+// Convierte una duración ISO 8601 de YouTube (ej. "PT8M36S") a segundos
+function duracionASegundos(iso) {
+  var m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso || '');
+  if (!m) return 0;
+  var h = parseInt(m[1] || '0', 10);
+  var min = parseInt(m[2] || '0', 10);
+  var s = parseInt(m[3] || '0', 10);
+  return h * 3600 + min * 60 + s;
 }
 
 async function cargarUltimosVideos() {
@@ -44,13 +56,13 @@ async function cargarUltimosVideos() {
       return;
     }
 
-    // 2. Traer los videos más recientes de esa lista
+    // 2. Traer un lote de los videos más recientes (incluye Shorts, los filtramos después)
     var resVideos = await fetch(
       'https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=' +
-      CANTIDAD_ULTIMOS + '&playlistId=' + uploadsId + '&key=' + YT_API_KEY
+      REVISAR_HASTA + '&playlistId=' + uploadsId + '&key=' + YT_API_KEY
     );
     var dataVideos = await resVideos.json();
-    var items = (dataVideos.items || []).map(function (it) {
+    var candidatos = (dataVideos.items || []).map(function (it) {
       var sn = it.snippet;
       var thumb = (sn.thumbnails && sn.thumbnails.medium && sn.thumbnails.medium.url) ||
         ('https://img.youtube.com/vi/' + sn.resourceId.videoId + '/hqdefault.jpg');
@@ -62,8 +74,29 @@ async function cargarUltimosVideos() {
       };
     });
 
+    if (!candidatos.length) {
+      cont.innerHTML = '';
+      return;
+    }
+
+    // 3. Consultar la duración real de esos videos para descartar los Shorts
+    var resDuraciones = await fetch(
+      'https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=' +
+      candidatos.map(function (c) { return c.id; }).join(',') + '&key=' + YT_API_KEY
+    );
+    var dataDuraciones = await resDuraciones.json();
+    var duraciones = {};
+    (dataDuraciones.items || []).forEach(function (it) {
+      duraciones[it.id] = duracionASegundos(it.contentDetails && it.contentDetails.duration);
+    });
+
+    var items = candidatos.filter(function (c) {
+      return (duraciones[c.id] || 0) >= DURACION_MINIMA_SEGUNDOS;
+    });
+
     // Por si la lista no viene ordenada, nos aseguramos de que el más nuevo quede primero
     items.sort(function (a, b) { return new Date(b.publishedAt) - new Date(a.publishedAt); });
+    items = items.slice(0, CANTIDAD_ULTIMOS);
 
     if (!items.length) {
       cont.innerHTML = '';
