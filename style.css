@@ -21,8 +21,8 @@ body {
 }
 
 h1, h2, h3, .brand-font {
-  font-family: 'Baloo 2', sans-serif;
-  font-weight: 800;
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
 }
 
 a { color: inherit; }
@@ -44,8 +44,8 @@ nav {
   margin: 0 auto;
 }
 .logo {
-  font-family: 'Baloo 2', sans-serif;
-  font-weight: 800;
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
   font-size: 1.9rem;
   color: #fff;
   letter-spacing: 1px;
@@ -437,7 +437,7 @@ section { padding: 80px 0; }
   margin: 10px 0;
 }
 .rifa-codigo {
-  font-family: 'Baloo 2', sans-serif;
+  font-family: 'Anton', sans-serif;
   font-size: 1.5rem;
   color: var(--orange);
   margin: 6px 0 14px;
