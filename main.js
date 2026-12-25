@@ -16,7 +16,7 @@ var YT_API_KEY = 'AIzaSyBHWJcq_0pgEpDk0gcL4xJrL4zuVbf21s4';
 var YT_HANDLE = '@JHOALDRI';
 var CANTIDAD_ULTIMOS = 3;
 var DURACION_MINIMA_SEGUNDOS = 180; // menos de esto se considera Short y se descarta
-var REVISAR_HASTA = 15; // cuántos videos recientes revisamos buscando los largos
+var REVISAR_HASTA = 30; // cuántos videos recientes revisamos buscando los largos
 
 function escaparHTML(texto) {
     var div = document.createElement('div');
