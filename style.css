@@ -21,7 +21,7 @@ body {
 }
 
 h1, h2, h3, .brand-font {
-  font-family: 'Anton', sans-serif;
+  font-family: 'Archivo Black', sans-serif;
   font-weight: 400;
 }
 
@@ -44,8 +44,8 @@ nav {
   margin: 0 auto;
 }
 .logo {
-  font-family: 'Work Sans', sans-serif;
-  font-weight: 900;
+  font-family: 'Archivo Black', sans-serif;
+  font-weight: 400;
   font-size: 1.9rem;
   color: #fff;
   letter-spacing: 1px;
@@ -89,7 +89,7 @@ section { padding: 80px 0; }
   text-transform: uppercase;
   margin-bottom: 10px;
 }
-.hero h1 { font-family: 'Work Sans', sans-serif; font-weight: 900; font-size: 3.4rem; margin: 0 0 20px; line-height: 1; }
+.hero h1 { font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 3.4rem; margin: 0 0 20px; line-height: 1; }
 .hero p.lead {
   color: rgba(255, 255, 255, .85);
   font-size: 1.05rem;
@@ -174,7 +174,7 @@ section { padding: 80px 0; }
 /* ---------- VIDEOS ---------- */
 #videos { background: var(--cream-alt); text-align: center; }
 #videos h2 {
-  font-family: 'Work Sans', sans-serif;
+  font-family: 'Archivo Black', sans-serif;
   font-size: 2.2rem;
   line-height: 1.5;
   letter-spacing: -.5px;
@@ -251,7 +251,7 @@ section { padding: 80px 0; }
 #rifas { background: var(--cream); text-align: center; }
 #rifas h2 {
   font-family: 'Righteous', sans-serif;
-  font-weight: 900;
+  font-weight: 400;
   font-size: 2.2rem;
   line-height: 1.35;
   letter-spacing: 2.8px;
