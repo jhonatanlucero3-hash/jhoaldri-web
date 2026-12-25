@@ -184,7 +184,7 @@ section { padding: 80px 0; }
 #videos .subtitle { color: var(--muted); margin-bottom: 40px; }
 .videos-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 336px));
   gap: 22px;
   text-align: left;
 }
