@@ -46,9 +46,9 @@ nav {
 .logo {
   font-family: 'Baloo 2', sans-serif;
   font-weight: 800;
-  font-size: 1.3rem;
+  font-size: 1.9rem;
   color: #fff;
-  letter-spacing: .5px;
+  letter-spacing: 1px;
 }
 .nav-links {
   display: flex;
@@ -156,9 +156,9 @@ section { padding: 80px 0; }
   font-weight: 700;
   text-decoration: none;
   color: var(--text-dark);
-  display: block;
+  display: block; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
-.red-icon {
+.red-card:hover { transform: translateY(-8px) scale(1.04); box-shadow: 0 14px 28px rgba(15,34,56,.18); border-color: var(--orange); } .red-icon {
   width: 56px;
   height: 56px;
   border-radius: 14px;
@@ -195,7 +195,7 @@ section { padding: 80px 0; }
   box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
   text-decoration: none;
   color: inherit;
-  display: block;
+  display: block; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 .video-thumb {
   position: relative;
@@ -219,7 +219,7 @@ section { padding: 80px 0; }
 }
 .ultimos-titulo {
   margin: 50px 0 22px;
-  font-size: 1.3rem;
+  font-size: 1.9rem;
   color: var(--navy);
 }
 .videos-cargando { color: var(--muted); grid-column: 1 / -1; }
@@ -296,8 +296,8 @@ section { padding: 80px 0; }
   font-weight: 700;
   margin-bottom: 16px;
 }
-.rifa-card-meta span { display: block; }
-.rifa-card-meta small { display: block; font-weight: 500; color: var(--muted); }
+.rifa-card-meta span { display: block; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.rifa-card-meta small { display: block; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; font-weight: 500; color: var(--muted); }
 .rifa-btn-participar {
   background: var(--orange);
   color: #fff;
@@ -351,7 +351,7 @@ section { padding: 80px 0; }
   cursor: pointer;
   color: var(--muted);
 }
-.rifa-modal-caja h3 { color: var(--navy); margin: 0 0 6px; font-size: 1.3rem; }
+.rifa-modal-caja h3 { color: var(--navy); margin: 0 0 6px; font-size: 1.9rem; }
 .rifa-modal-caja p { color: var(--muted); font-size: .92rem; line-height: 1.5; }
 .rifa-numeros-grid {
   display: grid;
@@ -394,7 +394,7 @@ section { padding: 80px 0; }
   font-size: .95rem;
 }
 .rifa-form label {
-  display: block;
+  display: block; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
   font-weight: 700;
   font-size: .85rem;
   color: var(--text-dark);
